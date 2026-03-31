@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/providers/theme-provider";
+import { ScrollToTopButton } from "@/components/layouts/scroll-to-top";
+import Navbar from "@/components/layouts/navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +26,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+        className={`selection:bg-primary selection:text-primary-foreground mx-auto max-w-387.5 scroll-pt-10 scroll-smooth antialiased`}>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <ScrollToTopButton />
+          <Navbar />
+
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
