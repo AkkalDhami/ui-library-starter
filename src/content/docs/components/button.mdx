@@ -1,0 +1,197 @@
+---
+title: Button
+description: A button component built on top of Base UI with multiple variants and sizes.
+
+---
+
+
+
+## Installation Guide
+
+<Tabs defaultValue="command">
+  <TabsList>
+    <TabsTrigger value="command">
+      Command
+    </TabsTrigger>
+    <TabsTrigger value="manual">
+      Manual
+    </TabsTrigger>
+  </TabsList>
+  
+  <TabsContent value="command">
+    <PackageManagerTabs command="npx shadcn add button" />
+  </TabsContent>
+  
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Install following dependencies:</Step>
+      <PackageManagerTabs command="npm install @base-ui/react class-variance-authority" />
+      
+      <Step>Create Button Component:</Step>
+      Create a new file at: omponents/ui/button.tsx
+      
+      ```tsx
+      import { Button as ButtonPrimitive } from "@base-ui/react/button"
+      import { cva, type VariantProps } from "class-variance-authority"
+      import { cn } from "@/lib/utils"
+
+      const buttonVariants = cva(
+        "inline-flex items-center justify-center rounded-md text-sm font-medium",
+        {
+          variants: {
+            variant: {
+              default: "bg-primary text-primary-foreground hover:bg-primary/90",
+              outline: "border border-input bg-background hover:bg-accent",
+            },
+            size: {
+              default: "h-10 px-4 py-2",
+              sm: "h-9 px-3",
+              lg: "h-11 px-8",
+            },
+          },
+        }
+      )
+
+      export function Button({ className, variant, size, ...props }) {
+        return (
+          <ButtonPrimitive
+            className={cn(buttonVariants({ variant, size, className }))}
+            {...props}
+          />
+        )
+      }
+      ```
+      
+      <Step>Import and Use:</Step>
+      
+      ```tsx
+      import { Button } from "@/components/ui/button"
+
+      export default function Page() {
+        return <Button>Click me</Button>
+      }
+      ```
+    </Steps>
+  </TabsContent>
+</Tabs>
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+```tsx
+<Button>Click me</Button>
+```
+
+## Examples
+
+### Variants
+
+The button component comes with several predefined variants:
+
+#### Default
+
+```tsx
+<Button>Default Button</Button>
+```
+
+#### Outline
+
+```tsx
+<Button variant="outline">Outline Button</Button>
+```
+
+#### Secondary
+
+```tsx
+<Button variant="secondary">Secondary Button</Button>
+```
+
+#### Ghost
+
+```tsx
+<Button variant="ghost">Ghost Button</Button>
+```
+
+#### Destructive
+
+```tsx
+<Button variant="destructive">Destructive Button</Button>
+```
+
+#### Link
+
+```tsx
+<Button variant="link">Link Button</Button>
+```
+
+### Sizes
+
+Buttons can be rendered in different sizes:
+
+```tsx
+<Button size="xs">Extra Small</Button>
+<Button size="sm">Small</Button>
+<Button size="default">Default</Button>
+<Button size="lg">Large</Button>
+```
+
+### Icon Buttons
+
+For icon-only buttons, use the icon sizes:
+
+```tsx
+<Button size="icon-xs">
+  <PlusIcon />
+</Button>
+<Button size="icon-sm">
+  <PlusIcon />
+</Button>
+<Button size="icon">
+  <PlusIcon />
+</Button>
+<Button size="icon-lg">
+  <PlusIcon />
+</Button>
+```
+
+### Disabled State
+
+```tsx
+<Button disabled>Disabled Button</Button>
+```
+
+### With Icons
+
+```tsx
+<Button>
+  <MailIcon />
+  Login with Email
+</Button>
+```
+
+### As Child
+
+Use the `render` prop to render the button as a different element:
+
+```tsx
+import Link from "next/link"
+
+<Button render={<Link href="/dashboard">Dashboard</Link>} />
+```
+
+## API Reference
+
+### Props
+
+```
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"` | `"default"` | The visual style of the button |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` | The size of the button |
+| `disabled` | `boolean` | `false` | Whether the button is disabled |
+| `render` | `React.ReactElement` | - | Render the button as a child element |
+
+```
+The button also accepts all standard HTML button attributes.
