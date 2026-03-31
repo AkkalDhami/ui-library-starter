@@ -1,0 +1,15 @@
+{
+  "name": "ServerCN",
+  "homepage": "https://servercn.vercel.app",
+  "author": "Akkal Dhami",
+  "items": [
+    {
+      "slug": "button",
+      "title": "Button",
+      "description": "A button component.",
+      "type": "component",
+      "status": "stable",
+      "docs": "/docs/components/button"
+    }
+  ]
+}
